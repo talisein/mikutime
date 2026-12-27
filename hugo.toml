@@ -10,6 +10,13 @@ disableKinds = ["taxonomy", "term", "rss"]
 concertData = "https://concert-data.39music.dance/"
 description = "Timezone-related resources for Hatsune Miku events, such as Magical Mirai and Digital Stars. Fan-made website, not affiliated with Crypton Future Media."
 
+# The Discord bot's pages, content/bot*.md
+[params.bot]
+# Shown with the email shortcode, which makes it a link
+contact = "mikumiku-setlists [at] mikutime.link"
+# The application ID from Discord's Developer Portal, for the install link
+clientID = "1415474622958403606"
+
 [[params.social]]
 name = "GitHub"
 user = "talisein"

@@ -1,0 +1,5 @@
+{{- /* An address from the site's params, written as "name [at] domain" there.
+       assets/js/email.js makes it a link, so that the page's source has no
+       address for spammers to collect. */ -}}
+<span class="email">{{ .Page.Param (.Get 0) }}</span>
+{{- if not (.Page.Store.Get "emailScript") }}{{ .Page.Store.Set "emailScript" true }}{{ partial "script.html" "js/email.js" | strings.TrimSpace | safeHTML }}{{ end -}}
