@@ -45,13 +45,21 @@ the bot for a restricted channel. The commands work without them.
 | `/freqtour <series>` | The songs played most often in one concert series |
 | `/nextlive [tour]` | When and where the next concert is |
 | `/lvchart [only_new]` | Localvoid's weekly Vocaloid chart |
+| `/attended [tour]` | The concerts you attended. With a tour, which of its shows you were at, to add or remove them |
 | `/config` | The settings of your server |
+| `/erase-my-data` | What the bot stores about you, and a button to delete it |
 
 `/song`, `/last`, `/lastp` and `/nextlive` answer in the channel, for everybody to
 see. Only you see the other answers. Those of `/setlist`, `/setlistlast` and
 `/producer` can have a button to post them to the channel: in a server, for those
 with the *Pin Messages* permission, and for everybody if a producer has only a few
 songs.
+
+### Concerts you attended
+
+Type `/attended` with a tour, a year or a city, such as *Seoul 2025*. Pick the tour,
+then every show you were at. `/attended` alone shows your list. The bot shows it
+only to you. The [Privacy Policy](/bot/privacy/) says what is stored.
 
 ## Spoilers
 
