@@ -46,8 +46,9 @@ the bot for a restricted channel. The commands work without them.
 | `/nextlive [tour]` | When and where the next concert is |
 | `/lvchart [only_new]` | Localvoid's weekly Vocaloid chart |
 | `/attended [tour]` | The concerts you attended. With a tour, which of its shows you were at, to add or remove them |
-| `/mystats` | What you heard at the [concerts you attended](#concerts-you-attended): how many songs by each singer, how much of everything ever played live, and the most played songs you have never heard |
+| `/mystats` | What you heard at the [concerts you attended](#concerts-you-attended): how many songs by each singer, and how much of everything ever played live |
 | `/mydebuts` | The songs you heard on the tour where they were first played live, at any of its shows |
+| `/mymisses` | The songs you have never heard live, the most played first. You can leave out concert series |
 | `/config` | The settings of your server |
 | `/erase-my-data` | What the bot stores about you, and a button to delete it |
 
@@ -62,7 +63,7 @@ permission.
 
 Type `/attended` with a tour, a year or a city, such as *Seoul 2025*. Pick the tour,
 then every show you were at. `/attended` alone shows your list, and only you see
-that answer. `/mystats` and `/mydebuts` sum up what you heard there. A song counts once
+that answer. `/mystats`, `/mydebuts` and `/mymisses` sum up what you heard there, and what you didn't. A song counts once
 for each show, and a duet counts for each of its singers.
 
 When you use `/last` or `/lastp`, the answer has the tours where you heard the song in
