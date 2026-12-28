@@ -22,7 +22,7 @@ responsible for the data described here. You can reach me at
 | What | Why | For how long |
 |---|---|---|
 | The settings of a server: its ID, and the IDs of its spoiler channels | To apply the settings | Until they are changed, or somebody who manages the server asks me to delete them. Removing the bot does not delete them. |
-| The shows you recorded with `/attended`, with your user ID. This says where you were on those dates. Not your username, or when or where you recorded them. | To show you your list, and to add what you attended to the public answers to your own commands: see [below](#concerts-you-attended-in-public-answers) | Until you remove them, or use `/erase-my-data` |
+| The shows you recorded with `/attended`, with your user ID. This says where you were on those dates. Not your username, or when or where you recorded them. | To show you your list and statistics about it, and to add what you attended to the public answers to your own commands: see [below](#concerts-you-attended-in-public-answers) | Until you remove them, or use `/erase-my-data` |
 | Changes made with `/config`: who made them, where and when, and the old and new value | To trace mistakes and abuse | 30 days |
 | Posts of the bot that somebody pinned: the command, the song, producer or concert, and the IDs of the messages, channel and server. Not who asked for or pinned them. In a direct message, the channel ID stands for your conversation with the bot. | To keep pinned setlists up to date | Until the messages are deleted. Unpinning them is not enough. In a direct message, `/erase-my-data` also deletes this. |
 | That you used `/erase-my-data`: your user ID and when, and if you used it in a direct message, that conversation's ID | To erase your data again if I have to restore a backup | 400 days, when the backups from before it are gone |
@@ -36,7 +36,9 @@ about a year. The records of `/config` changes are left out of them.
 
 If you recorded shows with `/attended`, the answers to your own commands may use them,
 **and everybody in the channel sees those answers**. `/last` and `/lastp` mention you, and
-show which tours you heard the song on and at how many shows. Other commands that answer
+show which tours you heard the song on and at how many shows. `/mystats` shows only you
+how many shows, tours and cities you were at and what you heard there, until you press its
+button to post that to the channel, with a mention of you. Other commands that answer
 in public may add such details too.
 
 This happens only when you use the command yourself, never when somebody else does. If

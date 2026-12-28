@@ -46,6 +46,8 @@ the bot for a restricted channel. The commands work without them.
 | `/nextlive [tour]` | When and where the next concert is |
 | `/lvchart [only_new]` | Localvoid's weekly Vocaloid chart |
 | `/attended [tour]` | The concerts you attended. With a tour, which of its shows you were at, to add or remove them |
+| `/mystats` | What you heard at the [concerts you attended](#concerts-you-attended): how many songs by each singer, how much of everything ever played live, and the most played songs you have never heard |
+| `/mydebuts` | The songs whose first live performance you attended |
 | `/config` | The settings of your server |
 | `/erase-my-data` | What the bot stores about you, and a button to delete it |
 
@@ -53,16 +55,19 @@ the bot for a restricted channel. The commands work without them.
 see. Only you see the other answers. Those of `/setlist`, `/setlistlast` and
 `/producer` can have a button to post them to the channel: in a server, for those
 with the *Pin Messages* permission, and for everybody if a producer has only a few
-songs.
+songs. `/mystats` has such a button too: in a server, for those with the *Pin Messages*
+permission.
 
 ### Concerts you attended
 
 Type `/attended` with a tour, a year or a city, such as *Seoul 2025*. Pick the tour,
 then every show you were at. `/attended` alone shows your list, and only you see
-that answer.
+that answer. `/mystats` and `/mydebuts` sum up what you heard there. A song counts once
+for each show, and a duet counts for each of its singers.
 
 When you use `/last` or `/lastp`, the answer has the tours where you heard the song in
-bold, and says at how many shows you did. Everybody in the channel sees that. Other
+bold, and says at how many shows you did. Everybody in the channel sees that. They also
+see your `/mystats` if you press its button to post it. Other
 commands that answer in public may add such details too, but only when you use them
 yourself. The [Privacy Policy](/bot/privacy/) says what is stored.
 
