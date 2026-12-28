@@ -6,7 +6,8 @@ title = "Miku Timezone Resources"
 disableKinds = ["taxonomy", "term", "rss"]
 
 [params]
-# Static concert JSON the timetable, songs and setlists pages read.
+# Static concert JSON and pictures that the timetable, songs, setlists and
+# modules pages read. script/serve-local tries out others.
 concertData = "https://concert-data.39music.dance/"
 description = "Timezone-related resources for Hatsune Miku events, such as Magical Mirai and Digital Stars. Fan-made website, not affiliated with Crypton Future Media."
 

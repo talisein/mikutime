@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Serve the site with concert data that isn't published yet. Nothing in the
+# repository is changed, and page and data come from one address.
+#
+#   ~/git/songbot/build2/src/songbot-export-json /some/dir
+#   script/serve-local /some/dir
+#
+#   BIND   address to listen on (127.0.0.1)
+#   HOST   name that the browser uses for it, if another
+#   PORT   1313
+#
+# To look at it from another machine, bind only the address that it can reach,
+# such as the one on the tailnet:
+#
+#   BIND=100.64.0.7 HOST=meiko.miku script/serve-local /some/dir
+set -euo pipefail
+
+[ -f "${1:-}/songs.json" ] || { echo "usage: $0 <output directory of songbot-export-json>" >&2; exit 2; }
+data=$(realpath "$1")
+: "${BIND:=127.0.0.1}" "${HOST:=$BIND}" "${PORT:=1313}"
+cd "$(dirname "$0")/.."
+
+config=$(mktemp --suffix=.toml)
+trap 'rm -f "$config"' EXIT
+cat > "$config" <<EOF
+[params]
+concertData = "/concert-data/"
+[[module.mounts]]
+source = "static"
+target = "static"
+[[module.mounts]]
+source = "$data"
+target = "static/concert-data"
+EOF
+
+# Rendered to memory, so public/ stays as it is
+hugo server --config "hugo.toml,$config" --bind "$BIND" --port "$PORT" \
+  --baseURL "http://$HOST:$PORT/" --appendPort=false --disableLiveReload --renderToMemory

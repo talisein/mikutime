@@ -1,0 +1,20 @@
+{{- $src := site.Params.concertData -}}
+<div class="modules" data-src="{{ $src }}" data-songs="{{ "songs/" | relURL }}" data-setlists="{{ "setlists/" | relURL }}">
+  <div class="lang-row">
+    <span id="modules-lang-label">Preferred Title Language:</span>
+    <div class="bubbles lang-picker" role="group" aria-labelledby="modules-lang-label"></div>
+  </div>
+  <div class="lang-row" hidden>
+    <span id="modules-singer-label">Singer:</span>
+    <div class="bubbles singer-picker" role="group" aria-labelledby="modules-singer-label"></div>
+  </div>
+  <div class="search-box">
+    <input class="data-search" type="search" placeholder="Filter: honey whip, luka, ハニーウィップ…" aria-label="Filter modules by name, singer or song">
+    <button type="button" class="search-clear" aria-label="Clear" hidden>×</button>
+  </div>
+  <p class="data-count muted" role="status"></p>
+  <div class="data-body">
+    <noscript><p>The modules need JavaScript. They are also at <a href="{{ $src }}">{{ $src }}</a>.</p></noscript>
+  </div>
+</div>
+{{- partial "script.html" "js/modules.js" }}

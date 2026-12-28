@@ -173,6 +173,62 @@ button.linkish:hover { text-decoration: underline; }
 .setlists section h2 { margin-bottom: 0; }
 .setlists section > p.muted { margin-top: 0.25em; }
 
+/* Modules: a photo grid. The pictures are anything from tall stage photos to
+   wide design sheets, and are shown whole in boxes of one height per row. */
+.modules { --muted: #6b6b6b; }
+@media (prefers-color-scheme: dark) {
+  .modules { --muted: #9a9a9a; }
+}
+.modules ul { list-style: none; margin: 0; padding: 0; }
+.modules p { margin: 0; }
+.modules .data-count { margin: 0.5em 0 1em; }
+.module-grid {
+  --gap: 16px;
+  display: grid;
+  /* Two columns on the smallest phone, five at full width */
+  grid-template-columns: repeat(auto-fill, minmax(max(130px, 17%), 1fr));
+  grid-auto-flow: dense;
+  gap: 28px var(--gap);
+}
+.module-grid > li { min-width: 0; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+.module-grid > li[hidden] { display: none; }
+.module-grid > .wide { grid-column: span 2; }
+/* Padding rather than aspect-ratio, because two columns and the gap between
+   them have to come out as high as one column. */
+.module-picture {
+  position: relative;
+  display: block;
+  height: 0;
+  padding-top: 150%;
+  margin-bottom: 8px;
+  background: var(--zebra);
+  border-radius: 6px;
+}
+.wide .module-picture { padding-top: calc((100% - var(--gap)) * 0.75); }
+.module-picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
+.module-picture.none { outline: 1px dashed var(--muted); outline-offset: -1px; }
+.module-picture.none span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: var(--muted);
+}
+.module-name a { font-weight: 600; }
+.module-name span { display: block; font-size: 13px; }
+.module-uses { margin-top: 6px; font-size: 14px; }
+.module-uses li + li { margin-top: 2px; }
+.module-uses details { margin-top: 4px; font-size: 13px; }
+.module-uses summary { cursor: pointer; }
+.module-uses details li { margin-top: 4px; }
+
 /* Release-year chart: thin rounded bars, recessive grid. The chart's
    height follows its width, so a scrollbar appearing would change the width
    and redraw it again; reserve the gutter instead. */
