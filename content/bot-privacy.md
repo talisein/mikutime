@@ -7,9 +7,10 @@ description: What the Discord bot Mikumiku Setlists stores, why, for how long, a
 *In effect from December 28, 2026.*
 
 **In short:** the bot doesn't keep who used which command. If you tell it which
-concerts you attended, it keeps that list until you delete it. If you change a server's
-settings, it records that for 30 days. If you pin one of its posts in a direct
-message, it remembers that conversation's ID. `/erase-my-data` deletes what is yours.
+concerts you attended, it keeps that list until you delete it, and public answers to
+your own commands may show some of it. If you change a server's settings, it records
+that for 30 days. If you pin one of its posts in a direct message, it remembers that
+conversation's ID. `/erase-my-data` deletes what is yours.
 Nothing is sold, and there are no ads.
 
 [Mikumiku Setlists](/bot/) is a Discord bot run by talisein ("I" below), who is
@@ -21,7 +22,7 @@ responsible for the data described here. You can reach me at
 | What | Why | For how long |
 |---|---|---|
 | The settings of a server: its ID, and the IDs of its spoiler channels | To apply the settings | Until they are changed, or somebody who manages the server asks me to delete them. Removing the bot does not delete them. |
-| The shows you recorded with `/attended`, with your user ID. This says where you were on those dates. Not your username, or when or where you recorded them. | To show you your list | Until you remove them, or use `/erase-my-data` |
+| The shows you recorded with `/attended`, with your user ID. This says where you were on those dates. Not your username, or when or where you recorded them. | To show you your list, and to add what you attended to the public answers to your own commands: see [below](#concerts-you-attended-in-public-answers) | Until you remove them, or use `/erase-my-data` |
 | Changes made with `/config`: who made them, where and when, and the old and new value | To trace mistakes and abuse | 30 days |
 | Posts of the bot that somebody pinned: the command, the song, producer or concert, and the IDs of the messages, channel and server. Not who asked for or pinned them. In a direct message, the channel ID stands for your conversation with the bot. | To keep pinned setlists up to date | Until the messages are deleted. Unpinning them is not enough. In a direct message, `/erase-my-data` also deletes this. |
 | That you used `/erase-my-data`: your user ID and when, and if you used it in a direct message, that conversation's ID | To erase your data again if I have to restore a backup | 400 days, when the backups from before it are gone |
@@ -30,6 +31,17 @@ responsible for the data described here. You can reach me at
 
 Backups of all this, except the logs and the counts of commands, are kept for up to
 about a year. The records of `/config` changes are left out of them.
+
+## Concerts you attended, in public answers
+
+If you recorded shows with `/attended`, the answers to your own commands may use them,
+**and everybody in the channel sees those answers**. `/last` and `/lastp` mention you, and
+show which tours you heard the song on and at how many shows. Other commands that answer
+in public may add such details too.
+
+This happens only when you use the command yourself, never when somebody else does. If
+you don't want it, don't record any shows, or delete them with `/erase-my-data`. That
+doesn't remove answers already posted: they are messages on Discord.
 
 ## What it doesn't do
 
@@ -45,8 +57,8 @@ about a year. The records of `/config` changes are left out of them.
 
 Under the GDPR, the legal basis is legitimate interests: running the bot, giving
 servers the settings they chose, keeping the list of concerts that you asked it to
-keep, and protecting it and them from abuse. You don't have to record any concerts, and
-can delete your list at any time.
+keep, using it in the answers to your own commands, and protecting it and them from
+abuse. You don't have to record any concerts, and can delete your list at any time.
 
 ## Who else gets it
 

@@ -38,7 +38,7 @@ the bot for a restricted channel. The commands work without them.
 | `/setlist <event>` | The setlist of a concert |
 | `/setlistlast <event>` | The same, with when each song was played before |
 | `/song <song>` | Details of a song |
-| `/last <song>` | When a song was last played, and every time before that |
+| `/last <song>` | When a song was last played, every time before that, and at how many shows. If you recorded [concerts you attended](#concerts-you-attended), also which of them had it |
 | `/lastp <producer>` | Like `/last`, but finds the song by its producer |
 | `/producer <producer>` | The songs of a producer |
 | `/freq` | The songs played most often |
@@ -58,8 +58,13 @@ songs.
 ### Concerts you attended
 
 Type `/attended` with a tour, a year or a city, such as *Seoul 2025*. Pick the tour,
-then every show you were at. `/attended` alone shows your list. The bot shows it
-only to you. The [Privacy Policy](/bot/privacy/) says what is stored.
+then every show you were at. `/attended` alone shows your list, and only you see
+that answer.
+
+When you use `/last` or `/lastp`, the answer has the tours where you heard the song in
+bold, and says at how many shows you did. Everybody in the channel sees that. Other
+commands that answer in public may add such details too, but only when you use them
+yourself. The [Privacy Policy](/bot/privacy/) says what is stored.
 
 ## Spoilers
 
