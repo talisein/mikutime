@@ -47,7 +47,7 @@ the bot for a restricted channel. The commands work without them.
 | `/lvchart [only_new]` | Localvoid's weekly Vocaloid chart |
 | `/attended [tour]` | The concerts you attended. With a tour, which of its shows you were at, to add or remove them |
 | `/mystats` | What you heard at the [concerts you attended](#concerts-you-attended): how many songs by each singer, how much of everything ever played live, and the most played songs you have never heard |
-| `/mydebuts` | The songs whose first live performance you attended |
+| `/mydebuts` | The songs you heard on the tour where they were first played live, at any of its shows |
 | `/config` | The settings of your server |
 | `/erase-my-data` | What the bot stores about you, and a button to delete it |
 
