@@ -187,6 +187,7 @@ button.linkish:hover { text-decoration: underline; }
   display: grid;
   /* Two columns on the smallest phone, five at full width */
   grid-template-columns: repeat(auto-fill, minmax(max(130px, 17%), 1fr));
+  grid-auto-flow: dense;
   gap: 28px var(--gap);
 }
 .module-grid > li { min-width: 0; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }

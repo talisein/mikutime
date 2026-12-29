@@ -53,8 +53,6 @@ function render(root, costumes) {
   let singer = singers.find((s) => s.toLowerCase() === asked?.toLowerCase()) || "";
   let tokens = [];
 
-  // By name. The same name for several singers stays in their order.
-  costumes = costumes.toSorted((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
   body.innerHTML = `<ul class="module-grid">${costumes.map((c) => cardHTML(c, root.dataset.src)).join("")}</ul>`;
   const cards = [...body.firstElementChild.children];
 
