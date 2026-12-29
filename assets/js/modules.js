@@ -2,6 +2,22 @@
 // that concerts.json says they were worn at.
 
 import { bindQuery, esc, fold, getJSON, langPicker, songResolver, titleIn } from "./concert-data.js";
+import { crops } from "./module-crops.js";
+
+// Width by height of a card's picture, as in main.css
+const CARD = 445 / 725;
+
+const cropOf = (costume) => crops[costume.picture?.match(/([^/]+)\.\w+$/)?.[1]];
+
+// Everything is in percent, so that it holds at any size of the card.
+function cropped(img, costume, [x, y, w, h, color]) {
+  const shape = (w * costume.picture_width) / (h * costume.picture_height) / CARD;
+  const width = Math.min(1, shape) * 100;
+  const height = Math.min(1, 1 / shape) * 100;
+  const box = `width:${width}%;height:${height}%;left:${(100 - width) / 2}%;top:${(100 - height) / 2}%`;
+  const place = `width:${1e4 / w}%;height:${1e4 / h}%;left:${(-100 * x) / w}%;top:${(-100 * y) / h}%`;
+  return `<span class="crop-back"${color ? ` style="background:${color}"` : ""}><span class="crop" style="${box}">${img(place)}</span></span>`;
+}
 
 function pictureBox(costume, src) {
   if (!costume.picture) return `<div class="module-picture none"><span>No picture yet</span></div>`;
@@ -10,7 +26,10 @@ function pictureBox(costume, src) {
     ? ` width="${esc(costume.picture_width)}" height="${esc(costume.picture_height)}"`
     : "";
   const alt = esc(`${costume.singer} in ${costume.name}`);
-  return `<a class="module-picture" href="${url}"><img src="${url}" alt="${alt}"${size} loading="lazy" decoding="async"></a>`;
+  const img = (style) =>
+    `<img src="${url}" alt="${alt}"${size}${style ? ` style="${style}"` : ""} loading="lazy" decoding="async">`;
+  const crop = cropOf(costume);
+  return `<a class="module-picture" href="${url}">${crop ? cropped(img, costume, crop) : img()}</a>`;
 }
 
 function usesHTML(costume, root, lang) {
@@ -34,7 +53,7 @@ function usesHTML(costume, root, lang) {
 function cardHTML(costume, src) {
   // Design sheets get two columns, or there would be little to see of them.
   // Small pictures would only be blown up.
-  const wide = costume.picture_width > costume.picture_height && costume.picture_width >= 400;
+  const wide = !cropOf(costume) && costume.picture_width > costume.picture_height && costume.picture_width >= 400;
   const jpName =
     costume.jp_name && costume.jp_name !== costume.name ? `<span class="muted" lang="ja">${esc(costume.jp_name)}</span>` : "";
   return (

@@ -199,12 +199,13 @@ button.linkish:hover { text-decoration: underline; }
   position: relative;
   display: block;
   height: 0;
-  padding-top: 150%;
+  /* As tall as most pictures, 445x725 */
+  padding-top: 162.92%;
   margin-bottom: 8px;
   background: var(--zebra);
   border-radius: 6px;
 }
-.wide .module-picture { padding-top: calc((100% - var(--gap)) * 0.75); }
+.wide .module-picture { padding-top: calc((100% - var(--gap)) * 0.8146); }
 .module-picture img {
   position: absolute;
   inset: 0;
@@ -213,6 +214,9 @@ button.linkish:hover { text-decoration: underline; }
   object-fit: contain;
   border-radius: inherit;
 }
+.crop-back, .crop { position: absolute; overflow: hidden; }
+.crop-back { inset: 0; border-radius: inherit; }
+.module-picture .crop img { inset: auto; max-width: none; object-fit: fill; border-radius: 0; }
 .module-picture.none { outline: 1px dashed var(--muted); outline-offset: -1px; }
 .module-picture.none span {
   position: absolute;

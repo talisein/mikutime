@@ -20,17 +20,20 @@ data=$(realpath "$1")
 : "${BIND:=127.0.0.1}" "${HOST:=$BIND}" "${PORT:=1313}"
 cd "$(dirname "$0")/.."
 
+# A new address each time, or browsers show the data they saved before
+path=concert-data-$(date +%s)
+
 config=$(mktemp --suffix=.toml)
 trap 'rm -f "$config"' EXIT
 cat > "$config" <<EOF
 [params]
-concertData = "/concert-data/"
+concertData = "/$path/"
 [[module.mounts]]
 source = "static"
 target = "static"
 [[module.mounts]]
 source = "$data"
-target = "static/concert-data"
+target = "static/$path"
 EOF
 
 # Rendered to memory, so public/ stays as it is
