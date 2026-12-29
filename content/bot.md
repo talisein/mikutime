@@ -37,6 +37,7 @@ the bot for a restricted channel. The commands work without them.
 |---|---|
 | `/setlist <event>` | The setlist of a concert |
 | `/setlistlast <event>` | The same, with when each song was played before |
+| `/setlistmodules <event>` | The same, with what the singers wore for each song, as far as we know |
 | `/song <song>` | Details of a song |
 | `/last <song>` | When a song was last played, every time before that, and at how many shows. If you recorded [concerts you attended](#concerts-you-attended), also which of them had it |
 | `/lastp <producer>` | Like `/last`, but finds the song by its producer |
@@ -54,8 +55,8 @@ the bot for a restricted channel. The commands work without them.
 | `/erase-my-data` | What the bot stores about you, and a button to delete it |
 
 `/song`, `/last`, `/lastp`, `/module` and `/nextlive` answer in the channel, for everybody to
-see. Only you see the other answers. Those of `/setlist`, `/setlistlast` and
-`/producer` can have a button to post them to the channel: in a server, for those
+see. Only you see the other answers. Those of `/setlist`, `/setlistlast`,
+`/setlistmodules` and `/producer` can have a button to post them to the channel: in a server, for those
 with the *Pin Messages* permission, and for everybody if a producer has only a few
 songs. `/mystats` has such a button too: in a server, for those with the *Pin Messages*
 permission.
