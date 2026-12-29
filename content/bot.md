@@ -41,6 +41,7 @@ the bot for a restricted channel. The commands work without them.
 | `/last <song>` | When a song was last played, every time before that, and at how many shows. If you recorded [concerts you attended](#concerts-you-attended), also which of them had it |
 | `/lastp <producer>` | Like `/last`, but finds the song by its producer |
 | `/producer <producer>` | The songs of a producer |
+| `/module <name>` | What a singer wore on stage: a picture, and the songs and concerts it was worn for. Finds it by the name of the module or of a song. The [modules page](/modules/) has them all |
 | `/freq` | The songs played most often |
 | `/freqtour <series>` | The songs played most often in one concert series |
 | `/nextlive [tour]` | When and where the next concert is |
@@ -52,7 +53,7 @@ the bot for a restricted channel. The commands work without them.
 | `/config` | The settings of your server |
 | `/erase-my-data` | What the bot stores about you, and a button to delete it |
 
-`/song`, `/last`, `/lastp` and `/nextlive` answer in the channel, for everybody to
+`/song`, `/last`, `/lastp`, `/module` and `/nextlive` answer in the channel, for everybody to
 see. Only you see the other answers. Those of `/setlist`, `/setlistlast` and
 `/producer` can have a button to post them to the channel: in a server, for those
 with the *Pin Messages* permission, and for everybody if a producer has only a few
